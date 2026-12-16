@@ -27,7 +27,7 @@ expect(page).toHaveURL(dashboardUrl);
 
 })
 
-test.only("verify aboutUS CTA functionality in hrm dashboard",async ({loggedinpage})=>{
+test.skip("verify aboutUS CTA functionality in hrm dashboard",async ({loggedinpage})=>{
    
 //   const loginpage=new LoginPage(page);
 //   const dashbaordpage=new DashboardPage(page);
@@ -52,5 +52,28 @@ await loggedinpage.getByAltText("profile picture",{exact:true}).click();
     await loggedinpage.waitForTimeout(5000);
 
 
+
+})
+
+test("verify clicking profile icon in  orangeHrm app",async ({page})=>{
+   
+  const loginpage=new LoginPage(page);
+
+ const baseUrl= process.env.baseUrl;
+ const dashboardUrl=process.env.dashboardUrl;
+
+  if (!baseUrl) {
+    throw new Error("baseUrl is not set in the environment");
+  }
+
+  if (!dashboardUrl) {
+    throw new Error("dashboardUrl is not set in the environment");
+  }
+
+await loginpage.enterUrl(baseUrl);
+await loginpage.loginToApp(testdata.userdata.username,testdata.userdata.password);
+expect(page).toHaveURL(dashboardUrl);
+await page.getByAltText("profile picture",{exact:true}).click();
+await page.waitForTimeout(5000);
 
 })
