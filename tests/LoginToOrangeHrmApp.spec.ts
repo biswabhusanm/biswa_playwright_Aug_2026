@@ -48,7 +48,8 @@ test.skip("verify aboutUS CTA functionality in hrm dashboard",async ({loggedinpa
 // expect(page).toHaveURL(dashboardUrl);
 // await dashbaordpage.clickProfilePic();
 // await dashbaordpage.clickAboutCTA();
-await loggedinpage.getByAltText("profile picture",{exact:true}).click();
+
+
     await loggedinpage.waitForTimeout(5000);
 
 
@@ -75,5 +76,34 @@ await loginpage.loginToApp(testdata.userdata.username,testdata.userdata.password
 expect(page).toHaveURL(dashboardUrl);
 await page.getByAltText("profile picture",{exact:true}).click();
 await page.waitForTimeout(5000);
+
+})
+
+test.skip("verify aboutUS CTA functionality in hrm dashboard",async ({page})=>{
+   
+  const loginpage=new LoginPage(page);
+  const dashbaordpage=new DashboardPage(page);
+  
+ const baseUrl= process.env.baseUrl;
+ const dashboardUrl=process.env.dashboardUrl;
+
+  if (!baseUrl) {
+    throw new Error("baseUrl is not set in the environment");
+  }
+
+  if (!dashboardUrl) {
+    throw new Error("dashboardUrl is not set in the environment");
+  }
+
+await loginpage.enterUrl(baseUrl);
+await loginpage.loginToApp(testdata.userdata.username,testdata.userdata.password);
+expect(page).toHaveURL(dashboardUrl);
+await dashbaordpage.clickProfilePic();
+await dashbaordpage.clickAboutCTA();
+
+
+    await page.waitForTimeout(5000);
+
+
 
 })
