@@ -12,7 +12,7 @@ A browser and API automation practice project built with **Playwright Test**, **
 
 ## Project structure
 
-```text
+
 playwright_Aug_batch_2026/
 ├── playwright.config.ts             # Playwright projects, browser options, reporters
 ├── package.json                     # Project dependencies
