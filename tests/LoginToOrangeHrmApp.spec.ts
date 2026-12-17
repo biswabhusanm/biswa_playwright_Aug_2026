@@ -100,8 +100,6 @@ test("verify aboutUS orangehrm dropdown CTA functionality in hrm dashboard",asyn
  expect(page).toHaveURL(dashboardUrl);
  await dashbaordpage.clickProfilePic();
  await dashbaordpage.clickAboutCTA();
- await page.waitForTimeout(5000);
-
-
+ 
 
 })
