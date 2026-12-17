@@ -78,7 +78,7 @@ await page.waitForTimeout(5000);
 
 })
 
-test("verify aboutUS CTA functionality in hrm dashboard",async ({page})=>{
+test("verify aboutUS orangehrm dropdown CTA functionality in hrm dashboard",async ({page})=>{
    
    const loginpage=new LoginPage(page);
    const dashbaordpage=new DashboardPage(page);
